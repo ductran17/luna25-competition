@@ -1,0 +1,33 @@
+# Core ML/DL frameworks
+torch>=2.0.0
+torchvision>=0.15.0
+numpy>=1.21.0
+
+# Medical imaging
+SimpleITK>=2.2.0
+scipy>=1.9.0
+scikit-image>=0.19.0
+
+# FastAPI and web framework
+fastapi>=0.104.0
+uvicorn[standard]>=0.24.0
+python-multipart>=0.0.6
+
+# Data validation and serialization
+pydantic>=2.0.0
+
+pandas
+
+# HTTP client and CORS
+httpx>=0.25.0
+aiofiles>=23.2.0
+
+# Utilities
+joblib>=1.2.0
+python-dateutil>=2.8.0
+
+# Development and logging
+python-json-logger>=2.0.0
+
+# GPU support (if using NVIDIA)
+# Note: torch wheel with CUDA support should match the CUDA version in the Docker image

@@ -1,0 +1,33 @@
+version: '3.8'
+
+services:
+  lung-nodule-api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: lung-nodule-api
+    ports:
+      - "8000:8000"
+    volumes:
+      # Mount your trained model
+      - ../results:/app/results:ro
+      # Mount test data (optional)
+      - ../test:/app/test:ro
+      # Temp directory for file processing
+      - ./temp:/app/temp
+    environment:
+      - CUDA_VISIBLE_DEVICES=0
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
